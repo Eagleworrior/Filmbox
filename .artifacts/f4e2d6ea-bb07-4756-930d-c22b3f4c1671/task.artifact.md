@@ -1,7 +1,7 @@
 # Task List
 
-- [x] Update `namespace` and `applicationId` to `com.filmboxapp` in `app/build.gradle.kts`
-- [x] Rename Java package directory structure to `app/src/main/java/com/filmboxapp`
-- [x] Update `package` declarations and `import com.filmboxapp.*` across all Java source files
+- [x] Implement auto-retry pre-buffering for `AppOpenAd` in `FilmBoxApplication.java`
+- [x] Add `AdListener` with auto-retry to `AdView` in `MainActivity.java`
+- [x] Implement background retry mechanics for Interstitial, Rewarded, and Rewarded Interstitial ads
 - [x] Build and verify compilation with Gradle (`app:assembleDebug`)
 - [x] Create walkthrough artifact (`walkthrough.artifact.md`)

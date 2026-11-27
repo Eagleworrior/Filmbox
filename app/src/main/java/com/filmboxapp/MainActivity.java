@@ -67,6 +67,19 @@ public class MainActivity extends AppCompatActivity {
         try {
             AdView adView = findViewById(R.id.adView);
             if (adView != null) {
+                adView.setAdListener(new com.google.android.gms.ads.AdListener() {
+                    @Override
+                    public void onAdLoaded() {
+                        android.util.Log.d("ADMOB", "Banner Ad loaded successfully.");
+                        adView.setVisibility(View.VISIBLE);
+                    }
+
+                    @Override
+                    public void onAdFailedToLoad(@NonNull LoadAdError adError) {
+                        android.util.Log.e("ADMOB", "Banner Ad failed to load: " + adError.getMessage());
+                        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> loadBannerAd(), 10000);
+                    }
+                });
                 adView.loadAd(new AdRequest.Builder().build());
             }
         } catch (Exception ignored) {}
@@ -79,10 +92,13 @@ public class MainActivity extends AppCompatActivity {
                 @Override
                 public void onAdLoaded(@NonNull InterstitialAd interstitialAd) {
                     mInterstitialAd = interstitialAd;
+                    android.util.Log.d("ADMOB", "Interstitial Ad loaded successfully.");
                 }
                 @Override
                 public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
                     mInterstitialAd = null;
+                    android.util.Log.e("ADMOB", "Interstitial Ad failed: " + loadAdError.getMessage());
+                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> loadInterstitial(), 8000);
                 }
             });
         } catch (Exception ignored) {}
@@ -94,10 +110,13 @@ public class MainActivity extends AppCompatActivity {
                 @Override
                 public void onAdLoaded(@NonNull RewardedInterstitialAd rewardedInterstitialAd) {
                     mRewardedInterstitialAd = rewardedInterstitialAd;
+                    android.util.Log.d("ADMOB", "Rewarded Interstitial Ad loaded successfully.");
                 }
                 @Override
                 public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
                     mRewardedInterstitialAd = null;
+                    android.util.Log.e("ADMOB", "Rewarded Interstitial Ad failed: " + loadAdError.getMessage());
+                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> loadRewardedInterstitialAd(), 8000);
                 }
             });
         } catch (Exception ignored) {}
@@ -109,10 +128,13 @@ public class MainActivity extends AppCompatActivity {
                 @Override
                 public void onAdLoaded(@NonNull RewardedAd rewardedAd) {
                     mRewardedAdDownload = rewardedAd;
+                    android.util.Log.d("ADMOB", "Rewarded Ad Download loaded successfully.");
                 }
                 @Override
                 public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
                     mRewardedAdDownload = null;
+                    android.util.Log.e("ADMOB", "Rewarded Ad Download failed: " + loadAdError.getMessage());
+                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> loadRewardedAdDownload(), 8000);
                 }
             });
         } catch (Exception ignored) {}
