@@ -55,7 +55,7 @@ public class FilmBoxApplication extends Application implements Application.Activ
             public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
                 isLoadingAd = false;
                 Log.d(TAG, "App Open Ad failed to load: " + loadAdError.getMessage());
-                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> loadAppOpenAd(), 8000);
+                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> loadAppOpenAd(), 5000);
             }
         });
     }

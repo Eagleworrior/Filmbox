@@ -98,7 +98,7 @@ public class MainActivity extends AppCompatActivity {
                 public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
                     mInterstitialAd = null;
                     android.util.Log.e("ADMOB", "Interstitial Ad failed: " + loadAdError.getMessage());
-                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> loadInterstitial(), 8000);
+                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> loadInterstitial(), 5000);
                 }
             });
         } catch (Exception ignored) {}
@@ -116,7 +116,7 @@ public class MainActivity extends AppCompatActivity {
                 public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
                     mRewardedInterstitialAd = null;
                     android.util.Log.e("ADMOB", "Rewarded Interstitial Ad failed: " + loadAdError.getMessage());
-                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> loadRewardedInterstitialAd(), 8000);
+                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> loadRewardedInterstitialAd(), 5000);
                 }
             });
         } catch (Exception ignored) {}
@@ -134,7 +134,7 @@ public class MainActivity extends AppCompatActivity {
                 public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
                     mRewardedAdDownload = null;
                     android.util.Log.e("ADMOB", "Rewarded Ad Download failed: " + loadAdError.getMessage());
-                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> loadRewardedAdDownload(), 8000);
+                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> loadRewardedAdDownload(), 5000);
                 }
             });
         } catch (Exception ignored) {}
