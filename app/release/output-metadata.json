@@ -4,7 +4,7 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "com.filmbox",
+  "applicationId": "com.filmboxapp",
   "variantName": "release",
   "elements": [
     {
