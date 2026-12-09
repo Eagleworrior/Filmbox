@@ -140,6 +140,52 @@ public class MainActivity extends AppCompatActivity {
         } catch (Exception ignored) {}
     }
 
+    public void triggerInterstitialAd() {
+        runOnUiThread(() -> {
+            if (mInterstitialAd != null) {
+                mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+                    @Override
+                    public void onAdDismissedFullScreenContent() {
+                        mInterstitialAd = null;
+                        loadInterstitial();
+                    }
+                    @Override
+                    public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
+                        mInterstitialAd = null;
+                        loadInterstitial();
+                    }
+                });
+                mInterstitialAd.show(this);
+            } else {
+                loadInterstitial();
+            }
+        });
+    }
+
+    public void triggerRewardedInterstitialAd() {
+        runOnUiThread(() -> {
+            if (mRewardedInterstitialAd != null) {
+                mRewardedInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+                    @Override
+                    public void onAdDismissedFullScreenContent() {
+                        mRewardedInterstitialAd = null;
+                        loadRewardedInterstitialAd();
+                    }
+                    @Override
+                    public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
+                        mRewardedInterstitialAd = null;
+                        loadRewardedInterstitialAd();
+                    }
+                });
+                mRewardedInterstitialAd.show(this, rewardItem -> {});
+            } else if (mInterstitialAd != null) {
+                triggerInterstitialAd();
+            } else {
+                loadRewardedInterstitialAd();
+            }
+        });
+    }
+
     public void showRewardedAdForDownload(String callbackJsName) {
         runOnUiThread(() -> {
             if (mRewardedAdDownload != null) {

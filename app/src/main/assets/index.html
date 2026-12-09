@@ -664,6 +664,11 @@ function stopWatchTimer() {
 function go(v) {
   closeM();
   closeVipBanner();
+  try {
+    if (typeof window.AndroidApp !== 'undefined' && window.AndroidApp.triggerInterstitialAd) {
+      window.AndroidApp.triggerInterstitialAd();
+    }
+  } catch(e) {}
   if (v === "news" || v === "social" || v === "support" || v === "download") {
     librarySubTab = v;
     S.view = "library";
@@ -2041,6 +2046,11 @@ document.addEventListener("click", e => {
 
 async function openTitle(id, type) {
   closeVipBanner();
+  try {
+    if (typeof window.AndroidApp !== 'undefined' && window.AndroidApp.triggerInterstitialAd) {
+      window.AndroidApp.triggerInterstitialAd();
+    }
+  } catch(e) {}
   const md = $("#modal"); md.hidden = false; md.style.display = "flex"; md.style.pointerEvents = "auto";
 
   const localItem = [...LOCAL_MASTER_MOVIES, ...LOCAL_MASTER_SERIES].find(x => x.id === id) || {};
@@ -2119,6 +2129,15 @@ async function loadSeason(id, n) {
     }
   } catch (e) { if (epsEl) epsEl.innerHTML = `<p class="msg">Could not load episodes.</p>` }
 }
+
+/* ---------- AUTOMATED IN-APP PERIODIC AD TRIGGER TIMER ---------- */
+setInterval(() => {
+  try {
+    if (typeof window.AndroidApp !== 'undefined' && window.AndroidApp.triggerInterstitialAd) {
+      window.AndroidApp.triggerInterstitialAd();
+    }
+  } catch(e) {}
+}, 120000);
 
 /* ---------- VIDEO PLAYER ENGINE & SYNCHRONIZED PLAYER CONTROLS FADE ---------- */
 async function play(s, e) {

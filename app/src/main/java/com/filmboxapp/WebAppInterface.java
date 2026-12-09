@@ -175,6 +175,20 @@ public class WebAppInterface {
     }
 
     @JavascriptInterface
+    public void triggerInterstitialAd() {
+        if (mContext instanceof MainActivity) {
+            ((MainActivity) mContext).triggerInterstitialAd();
+        }
+    }
+
+    @JavascriptInterface
+    public void triggerRewardedInterstitialAd() {
+        if (mContext instanceof MainActivity) {
+            ((MainActivity) mContext).triggerRewardedInterstitialAd();
+        }
+    }
+
+    @JavascriptInterface
     public void showRewardedAdForDownload(String callbackJsName) {
         if (mContext instanceof MainActivity) {
             ((MainActivity) mContext).showRewardedAdForDownload(callbackJsName);

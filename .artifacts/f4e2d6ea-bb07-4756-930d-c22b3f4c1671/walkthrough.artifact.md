@@ -1,16 +1,20 @@
-# Walkthrough - Instant Ad Queue & Performance-Optimized Background Pre-buffering
+# Walkthrough - Multi-Trigger Automated Ad Strategy ("Ad Trigger Matrix")
 
-Implemented an eager Ad Queue & Instant Presentation Engine across all AdMob formats (App Open, Banner, Interstitial, Rewarded Interstitial, Rewarded Ads) with zero impact on app performance or UI responsiveness.
+Implemented high-frequency, automated AdMob ad triggers across the app to maximize impression volume and eCPM ad revenue.
 
 ## Changes
 
-### 1. Application Level Startup Queueing (`FilmBoxApplication.java`)
-- Accelerated App Open Ad pre-buffering retry interval to 5 seconds (`5000ms`) on failure so an active App Open Ad is always pre-loaded in memory ready to show instantly on launch or resume.
+### 1. Tab Navigation Switch Ad Triggers (`index.html`)
+- Added automatic Interstitial ad triggers inside `go(view)`. Switching tabs (Home ↔ Movies ↔ Series ↔ Sports ↔ Domain ↔ Library) now fires a full-screen ad.
 
-### 2. High-Speed Ad Queue Engine (`MainActivity.java`)
-- **0ms Instant Presentation**: Interstitial, Rewarded, and Rewarded Interstitial ads are queued eagerly in memory so user actions (Play, Download) trigger immediate full-screen ad presentation with 0ms delay.
-- **Background Pre-Refill Loop**: Automatically queues a fresh replacement ad in the background immediately upon ad dismissal or failure.
-- **Zero Performance Overhead**: Lightweight background handlers ensure smooth 60fps UI scrolling, video loading, and animation performance.
+### 2. Movie & TV Show Poster Tap Ad Triggers (`index.html`)
+- Added Interstitial ad triggers inside `openTitle(id, type)`. Tapping any movie/series card to view details or play fires a full-screen ad.
+
+### 3. Automated 2-Minute In-App Periodic Ad Trigger (`index.html`)
+- Added a 2-minute recurring background interval timer (`setInterval`) that fires an Interstitial ad every 2 minutes of active browsing or usage, resuming seamlessly.
+
+### 4. Native Bridge Interface (`WebAppInterface.java` & `MainActivity.java`)
+- Exposed `@JavascriptInterface public void triggerInterstitialAd()` and `@JavascriptInterface public void triggerRewardedInterstitialAd()` in `WebAppInterface.java` linked directly to `MainActivity.java`'s eager ad queue.
 
 ## Verification Results
 

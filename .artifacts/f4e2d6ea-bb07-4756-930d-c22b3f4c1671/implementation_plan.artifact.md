@@ -1,26 +1,28 @@
-# Implementation Plan - Instant Pre-Buffered Ad Queue & Immediate Presentation Engine
+# Implementation Plan - Multi-Trigger Automated Ad Strategy ("Ad Trigger Matrix")
 
-Implement an eager Ad Cache & Queue Manager across all AdMob formats (App Open, Banner, Interstitial, Rewarded Interstitial, and Rewarded Ads) so that pre-buffered ads are queued in background memory immediately on app startup and displayed instantly (0ms delay) when requested.
+Implement high-frequency, automated AdMob ad triggers throughout Film Box to maximize impression volume and eCPM revenue across all user interactions (tab switching, card taps, play buttons, downloads, and periodic in-app triggers).
 
 ## User Review Required
 
 > [!IMPORTANT]
-> - **Eager Parallel Startup Pre-buffering**: Initialize and load all AdMob ad units simultaneously in parallel on app launch (`FilmBoxApplication.onCreate()`).
-> - **Ad Queue & Instant Presentation Engine**:
->   - Pre-buffer active ad instances in a queue so whenever an ad is requested (App Open on launch/resume, Interstitial on play, Rewarded on download unlock), it shows **instantly without waiting**.
->   - Automatically queue a fresh replacement ad in the background the moment an ad is shown or dismissed.
-> - **Instant Retry Loop**: Shortened retry interval (5s) to guarantee the ad queue is never empty.
+> - **Tab Navigation Ad Triggers**: Switching tabs (Home ↔ Movies ↔ Series ↔ Sports ↔ Domain ↔ Library) automatically triggers an Interstitial/Rewarded Interstitial ad.
+> - **Card & Detail Click Triggers**: Tapping any movie or TV show card immediately triggers an Interstitial ad before opening details or starting playback.
+> - **Periodic Automated Ad Trigger**: Every 2 minutes of active app usage or browsing automatically presents a full-screen ad and resumes seamlessly.
+> - **Download & Play Triggers**: Retains the 2-Rewarded-Ad sequence for download unlocking and full-screen Interstitial ads before player launch.
 
 ## Proposed Changes
 
-### Application Level (`FilmBoxApplication.java`)
-- Initialize `MobileAds` eagerly and start pre-buffering the `AppOpenAd` queue immediately on launch.
-- Ensure App Open Ads trigger on cold start and app resumes seamlessly.
+### Web Application Bridge & Triggers (`index.html`, `WebAppInterface.java`)
+- **`index.html`**:
+  - Add `AndroidApp.triggerInterstitialAd()` inside `go(view)` tab switching function.
+  - Add `AndroidApp.triggerInterstitialAd()` inside `quickPlay()` and movie card click listeners.
+  - Add a 2-minute recurring interval timer to automatically fire `triggerInterstitialAd()` during active app browsing.
+- **`WebAppInterface.java`**:
+  - Expose `@JavascriptInterface public void triggerInterstitialAd()` and `@JavascriptInterface public void triggerRewardedInterstitialAd()`.
 
-### Activity Level (`MainActivity.java`)
-- Upgrade `loadBannerAd()`, `loadInterstitial()`, `loadRewardedInterstitialAd()`, and `loadRewardedAdDownload()` to pre-buffer eagerly on `onCreate`.
-- Implement immediate 0ms ad presentation from the pre-buffered queue when triggered by user actions (Play button, Download button).
-- Automatically re-fill the ad queue in the background immediately upon ad consumption or dismissal.
+### Native Activity Ad Handlers (`MainActivity.java`)
+- Implement `showInterstitialAd()` and `showRewardedInterstitialAd()` in `MainActivity.java` with immediate background pre-buffering upon dismissal.
+- Ensure all full-screen ads load and display with 0ms latency from the pre-buffered ad queue.
 
 ## Verification Plan
 
@@ -28,5 +30,7 @@ Implement an eager Ad Cache & Queue Manager across all AdMob formats (App Open, 
 - Build project with Gradle (`app:assembleDebug`) to verify compilation, syntax, and thread safety.
 
 ### Manual Verification
-- Deploy app to device/emulator, launch app, and verify App Open Ad presents on launch.
-- Tap Play and Download buttons to verify Interstitial and Rewarded Ads present instantly from the pre-buffered queue without delay.
+- Deploy app to device/emulator:
+  1. Switch tabs (Home -> Movies -> Series) and confirm Interstitial ad presents.
+  2. Tap any movie card and confirm Interstitial ad presents before modal/player launches.
+  3. Wait 2 minutes and confirm automated periodic ad trigger presents smoothly.
