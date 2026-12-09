@@ -1168,9 +1168,27 @@ async function fetchPage(append) {
       if (type === "tv" && S.sort.startsWith("first_air")) p["first_air_date.lte"] = today();
       d = await tmdb("/discover/" + type, p);
     }
+function inFeedAdCard() {
+  return `<div class="card in-feed-ad-card" onclick="try{if(typeof window.AndroidApp!=='undefined'&&window.AndroidApp.triggerInterstitialAd){window.AndroidApp.triggerInterstitialAd()}}catch(e){}" style="grid-column:1/-1;margin:12px 0;padding:18px;background:radial-gradient(circle at top,#1e1b4b 0%,#0f172a 100%);border:2px solid #fbbf24;border-radius:18px;box-shadow:0 8px 30px rgba(251,191,36,0.3);text-align:center;cursor:pointer">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <span style="background:rgba(251,191,36,0.2);color:#fbbf24;border:1px solid #fbbf24;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:900;letter-spacing:1px">⭐ SPONSORED AD SPOT</span>
+      <span style="color:#c084fc;font-size:12px;font-weight:700">AdMob Premium Stream</span>
+    </div>
+    <div style="font-size:15px;font-weight:900;color:#fff;margin-bottom:6px">🎬 Unlock Ad-Free High Speed Cinema</div>
+    <p style="font-size:12.5px;color:#cbd5e1;margin:0 0 12px">Tap here to watch a quick ad and trigger premium 1080p rewards!</p>
+    <button class="vip" style="padding:10px 22px;font-size:13.5px;font-weight:900;background:linear-gradient(135deg,#ffe27a,#ffc23c,#ff9a3c);color:#2a1500;border:none;border-radius:20px;box-shadow:0 4px 15px rgba(255,194,60,0.5)">▶ WATCH SPONSORED AD</button>
+  </div>`;
+}
+
     if (d && d.results && d.results.length > 0) {
       const validResults = d.results.filter(i => (!i.release_date || i.release_date <= today()) && (i.vote_count === undefined || i.vote_count > 5));
-      const html = validResults.map(i => card(i, type)).join("");
+      const html = validResults.map((i, idx) => {
+        let itemHtml = card(i, type);
+        if ((idx + 1) % 6 === 0) {
+          itemHtml += inFeedAdCard();
+        }
+        return itemHtml;
+      }).join("");
       if (gridEl) {
         if (append) {
           gridEl.insertAdjacentHTML("beforeend", html);

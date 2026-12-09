@@ -1,36 +1,35 @@
-# Implementation Plan - Multi-Trigger Automated Ad Strategy ("Ad Trigger Matrix")
+# Implementation Plan - Instant App Open Ad Execution, In-Feed Grid Ad Banners & Continuous Ad Cascade Engine
 
-Implement high-frequency, automated AdMob ad triggers throughout Film Box to maximize impression volume and eCPM revenue across all user interactions (tab switching, card taps, play buttons, downloads, and periodic in-app triggers).
+Implement instant App Open Ad execution on launch, introduce In-Feed Sponsored Ad Banners directly inside the movie poster grid feed, and establish a continuous Ad Cascade Loop for maximum impression volume.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> - **Tab Navigation Ad Triggers**: Switching tabs (Home ↔ Movies ↔ Series ↔ Sports ↔ Domain ↔ Library) automatically triggers an Interstitial/Rewarded Interstitial ad.
-> - **Card & Detail Click Triggers**: Tapping any movie or TV show card immediately triggers an Interstitial ad before opening details or starting playback.
-> - **Periodic Automated Ad Trigger**: Every 2 minutes of active app usage or browsing automatically presents a full-screen ad and resumes seamlessly.
-> - **Download & Play Triggers**: Retains the 2-Rewarded-Ad sequence for download unlocking and full-screen Interstitial ads before player launch.
+> - **Instant App Open Ad Execution**: Triggers `AppOpenAd` immediately on app cold start and resume without delay.
+> - **In-Feed Grid Ad Banners (`index.html`)**: Automatically inserts an In-Feed Sponsored Ad Banner Card after every 6 movie poster cards in the main grid feed (`#grid`).
+> - **Chained Ad Cascade Loop**: When a full-screen ad is dismissed, the next pre-buffered ad in the sequence automatically prepares in background memory for seamless continuous monetization.
+> - **Fresh APK Build**: Automatically compiles and updates the fresh APK file in `C:\Users\EAGLE\Downloads\FILM BOX MOVIES.apk`.
 
 ## Proposed Changes
 
-### Web Application Bridge & Triggers (`index.html`, `WebAppInterface.java`)
-- **`index.html`**:
-  - Add `AndroidApp.triggerInterstitialAd()` inside `go(view)` tab switching function.
-  - Add `AndroidApp.triggerInterstitialAd()` inside `quickPlay()` and movie card click listeners.
-  - Add a 2-minute recurring interval timer to automatically fire `triggerInterstitialAd()` during active app browsing.
-- **`WebAppInterface.java`**:
-  - Expose `@JavascriptInterface public void triggerInterstitialAd()` and `@JavascriptInterface public void triggerRewardedInterstitialAd()`.
+### Web Application In-Feed Ads (`index.html`)
+- Modify grid mapping in `fetchPage()` to dynamically inject an **In-Feed Sponsored Ad Card** after every 6 movie cards.
+- Styled with glowing purple/gold gradient borders, sponsored badge (`⭐ SPONSORED AD`), and interactive ad click triggers.
 
-### Native Activity Ad Handlers (`MainActivity.java`)
-- Implement `showInterstitialAd()` and `showRewardedInterstitialAd()` in `MainActivity.java` with immediate background pre-buffering upon dismissal.
-- Ensure all full-screen ads load and display with 0ms latency from the pre-buffered ad queue.
+### Native Activity & Application Upgrades (`FilmBoxApplication.java`, `MainActivity.java`)
+- `FilmBoxApplication.java`: Execute App Open Ad loading immediately on startup.
+- `MainActivity.java`: Implement immediate App Open presentation on launch and continuous background ad pre-buffering.
+
+### Build Pipeline & APK Deployment
+- Run `gradle_build` (`app:assembleDebug`) and copy output APK to `C:\Users\EAGLE\Downloads\FILM BOX MOVIES.apk`.
 
 ## Verification Plan
 
 ### Automated Tests
-- Build project with Gradle (`app:assembleDebug`) to verify compilation, syntax, and thread safety.
+- Build project with Gradle (`app:assembleDebug`) to verify syntax, HTML rendering, and clean APK generation.
 
 ### Manual Verification
 - Deploy app to device/emulator:
-  1. Switch tabs (Home -> Movies -> Series) and confirm Interstitial ad presents.
-  2. Tap any movie card and confirm Interstitial ad presents before modal/player launches.
-  3. Wait 2 minutes and confirm automated periodic ad trigger presents smoothly.
+  1. Confirm App Open Ad presents instantly on app launch.
+  2. Open movie grid and confirm In-Feed Sponsored Ad cards appear after every 6 poster cards.
+  3. Verify fresh APK is updated in `C:\Users\EAGLE\Downloads\FILM BOX MOVIES.apk`.

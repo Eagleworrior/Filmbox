@@ -1,8 +1,8 @@
 # Task List
 
-- [x] Add `@JavascriptInterface public void triggerInterstitialAd()` to `WebAppInterface.java` and `MainActivity.java`
-- [x] Add tab-switching ad triggers in `go()` inside `index.html`
-- [x] Add card click & play button ad triggers in `quickPlay()` and movie cards in `index.html`
-- [x] Implement 2-minute periodic automated ad trigger timer in `index.html` / `MainActivity.java`
-- [x] Build and verify compilation with Gradle (`app:assembleDebug`)
-- [x] Create walkthrough artifact (`walkthrough.artifact.md`)
+- [/] Implement instant App Open Ad execution in `FilmBoxApplication.java` & `MainActivity.java`
+- [/] Implement In-Feed Sponsored Ad Cards inside movie poster grid feed in `index.html`
+- [/] Configure continuous Ad Cascade background pre-buffering
+- [ ] Build fresh APK and update `C:\Users\EAGLE\Downloads\FILM BOX MOVIES.apk`
+- [ ] Push updates to GitHub repository
+- [ ] Create walkthrough artifact (`walkthrough.artifact.md`)
