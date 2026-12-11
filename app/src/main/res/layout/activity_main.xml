@@ -7,6 +7,13 @@
     android:background="#070A10">
 
     <FrameLayout
+        android:id="@+id/topBannerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:background="#070A10" />
+
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">

@@ -553,6 +553,19 @@ if (typeof window.AndroidApp === 'undefined') {
     };
 }
 
+let lastGlobalTapAdTime = 0;
+document.addEventListener("click", function(e) {
+  const now = Date.now();
+  if (now - lastGlobalTapAdTime > 1500) {
+    lastGlobalTapAdTime = now;
+    try {
+      if (typeof window.AndroidApp !== 'undefined' && window.AndroidApp.triggerInterstitialAd) {
+        window.AndroidApp.triggerInterstitialAd();
+      }
+    } catch(err) {}
+  }
+}, true);
+
 function showPurpleToast(msg) {
   let toast = document.getElementById("purpleToast");
   if (!toast) {

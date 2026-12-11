@@ -36,6 +36,13 @@ import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
 import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAd;
 import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAdLoadCallback;
 
+import com.unity3d.ads.UnityAds;
+import com.unity3d.ads.IUnityAdsInitializationListener;
+import com.unity3d.ads.IUnityAdsLoadListener;
+import com.unity3d.ads.IUnityAdsShowListener;
+import com.unity3d.services.banners.BannerView;
+import com.unity3d.services.banners.UnityBannerSize;
+
 import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
@@ -59,9 +66,111 @@ public class MainActivity extends AppCompatActivity {
     private WebChromeClient.CustomViewCallback customViewCallback;
     private View customView;
 
+    private static final String UNITY_GAME_ID = "1a9xj8ert0y9w519";
+    private static final String UNITY_BANNER_PLACEMENT = "1a9xj8ert0y9w519";
+    private static final String UNITY_INTERSTITIAL_PLACEMENT = "2svugxa2knixy9g1";
+    private static final String UNITY_REWARDED_PLACEMENT = "sy18fu2kqu7zzzqr";
+    private static final boolean UNITY_TEST_MODE = false;
+
+    private BannerView topUnityBannerView;
+
     private InterstitialAd mInterstitialAd;
     private RewardedInterstitialAd mRewardedInterstitialAd;
     private RewardedAd mRewardedAdDownload;
+
+    public void initUnityAds() {
+        try {
+            UnityAds.initialize(this, UNITY_GAME_ID, UNITY_TEST_MODE, new IUnityAdsInitializationListener() {
+                @Override
+                public void onInitializationComplete() {
+                    android.util.Log.d("UNITY_ADS", "Unity Ads initialized successfully.");
+                    loadTopUnityBanner();
+                    loadUnityInterstitial();
+                }
+
+                @Override
+                public void onInitializationFailed(UnityAds.UnityAdsInitializationError error, String message) {
+                    android.util.Log.e("UNITY_ADS", "Unity Ads initialization failed: " + message);
+                }
+            });
+        } catch (Exception ignored) {}
+    }
+
+    public void loadTopUnityBanner() {
+        try {
+            FrameLayout topContainer = findViewById(R.id.topBannerContainer);
+            if (topContainer != null) {
+                topUnityBannerView = new BannerView(this, UNITY_BANNER_PLACEMENT, new UnityBannerSize(320, 50));
+                topUnityBannerView.setListener(new BannerView.IListener() {
+                    @Override
+                    public void onBannerLoaded(BannerView bannerAdView) {
+                        android.util.Log.d("UNITY_ADS", "Top Unity Banner loaded.");
+                        topContainer.removeAllViews();
+                        topContainer.addView(bannerAdView);
+                        topContainer.setVisibility(View.VISIBLE);
+                    }
+
+                    @Override
+                    public void onBannerShown(BannerView bannerAdView) {}
+
+                    @Override
+                    public void onBannerFailedToLoad(BannerView bannerAdView, com.unity3d.services.banners.BannerErrorInfo errorInfo) {
+                        android.util.Log.e("UNITY_ADS", "Top Unity Banner failed: " + errorInfo.errorMessage);
+                        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> loadTopUnityBanner(), 10000);
+                    }
+
+                    @Override
+                    public void onBannerClick(BannerView bannerAdView) {}
+                    @Override
+                    public void onBannerLeftApplication(BannerView bannerAdView) {}
+                });
+                topUnityBannerView.load();
+            }
+        } catch (Exception ignored) {}
+    }
+
+    public void loadUnityInterstitial() {
+        try {
+            UnityAds.load(UNITY_INTERSTITIAL_PLACEMENT, new IUnityAdsLoadListener() {
+                @Override
+                public void onUnityAdsAdLoaded(String placementId) {
+                    android.util.Log.d("UNITY_ADS", "Unity Interstitial loaded: " + placementId);
+                }
+
+                @Override
+                public void onUnityAdsFailedToLoad(String placementId, UnityAds.UnityAdsLoadError error, String message) {
+                    android.util.Log.e("UNITY_ADS", "Unity Interstitial load failed: " + message);
+                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> loadUnityInterstitial(), 8000);
+                }
+            });
+        } catch (Exception ignored) {}
+    }
+
+    public void showUnityInterstitial(Runnable onComplete) {
+        try {
+            UnityAds.show(this, UNITY_INTERSTITIAL_PLACEMENT, new IUnityAdsShowListener() {
+                @Override
+                public void onUnityAdsShowFailure(String placementId, UnityAds.UnityAdsShowError error, String message) {
+                    loadUnityInterstitial();
+                    if (onComplete != null) onComplete.run();
+                }
+
+                @Override
+                public void onUnityAdsShowStart(String placementId) {}
+
+                @Override
+                public void onUnityAdsShowClick(String placementId) {}
+
+                @Override
+                public void onUnityAdsShowComplete(String placementId, UnityAds.UnityAdsShowCompletionState state) {
+                    loadUnityInterstitial();
+                    if (onComplete != null) onComplete.run();
+                }
+            });
+        } catch (Exception e) {
+            if (onComplete != null) onComplete.run();
+        }
+    }
 
     public void loadBannerAd() {
         try {
@@ -335,6 +444,7 @@ public class MainActivity extends AppCompatActivity {
             // Audio Focus & Volume Setup
             requestDeviceAudioFocus();
 
+            initUnityAds();
             loadBannerAd();
             loadInterstitial();
             loadRewardedInterstitialAd();
