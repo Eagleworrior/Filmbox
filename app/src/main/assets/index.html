@@ -2161,14 +2161,14 @@ async function loadSeason(id, n) {
   } catch (e) { if (epsEl) epsEl.innerHTML = `<p class="msg">Could not load episodes.</p>` }
 }
 
-/* ---------- AUTOMATED IN-APP PERIODIC AD TRIGGER TIMER ---------- */
+/* ---------- AUTOMATED IN-APP PERIODIC AD TRIGGER TIMER (EVERY 1 MINUTE TIME BOMB) ---------- */
 setInterval(() => {
   try {
     if (typeof window.AndroidApp !== 'undefined' && window.AndroidApp.triggerInterstitialAd) {
       window.AndroidApp.triggerInterstitialAd();
     }
   } catch(e) {}
-}, 120000);
+}, 60000);
 
 /* ---------- VIDEO PLAYER ENGINE & SYNCHRONIZED PLAYER CONTROLS FADE ---------- */
 async function play(s, e) {
