@@ -49,7 +49,7 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer:1.2.1")
     implementation("androidx.media3:media3-ui:1.2.1")
     implementation("com.google.android.gms:play-services-ads:23.0.0")
-    implementation("com.unity3d.ads:unity-ads:4.22.0")
+    
     implementation("com.frostwire:jlibtorrent:1.2.0.18")
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
