@@ -373,6 +373,18 @@ body.player-open .floating-dock {
   box-shadow: 0 4px 15px rgba(52, 211, 153, 0.6) !important;
 }
 
+/* More Apps Box - Electric Indigo */
+.dock-btn[data-v="apps"] {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(168, 85, 247, 0.25)) !important;
+  color: #a855f7 !important;
+  border: 1.5px solid #a855f7 !important;
+}
+.dock-btn[data-v="apps"].on {
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.6) !important;
+}
+
 /* Library Box - Amber Gold */
 .dock-btn[data-v="library"] {
   background: linear-gradient(135deg, rgba(217, 119, 6, 0.25), rgba(251, 191, 36, 0.25)) !important;
@@ -463,6 +475,10 @@ button,.chip,.card,.dock-btn,.vip,.play,nav button,a{touch-action:manipulation!i
   <button data-v="tv" class="dock-btn" onclick="go('tv')">
     <span class="dock-icon">📺</span>
     <span class="dock-label">Series</span>
+  </button>
+  <button data-v="apps" class="dock-btn" onclick="go('apps')">
+    <span class="dock-icon">🎮</span>
+    <span class="dock-label">More Apps</span>
   </button>
   <button data-v="library" class="dock-btn" onclick="go('library')">
     <span class="dock-icon">📚</span>
@@ -702,10 +718,115 @@ function go(v) {
   if (typeof render === "function") render();
 }
 
+function triggerAppDownload(url, appName) {
+  try {
+    if (typeof window.AndroidApp !== 'undefined' && window.AndroidApp.triggerInterstitialAd) {
+      window.AndroidApp.triggerInterstitialAd();
+    }
+  } catch(e) {}
+  showPurpleToast(`📥 Opening official download for ${appName}...`);
+  setTimeout(() => {
+    window.open(url, "_blank");
+  }, 600);
+}
+
+function moreAppsView() {
+  const m = $("#main"); if (!m) return;
+  const appsList = [
+    {
+      name: "Woodslide Puzzle",
+      tag: "🪵 CLASSIC BLOCK PUZZLE",
+      icon: "🧩",
+      gradient: "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)",
+      border: "#fbbf24",
+      desc: "Slide wooden blocks, clear complete rows, and sharpen your mind with clean visuals and rewarding combos—perfect for quick offline breaks or long puzzle sessions.",
+      url: "https://drive.google.com/file/d/1hAD42WUxKGa-JFKp7xVw95GiL3m5oNDw/view?usp=sharing"
+    },
+    {
+      name: "Shelf Sort",
+      tag: "🛒 SUPERMARKET PUZZLE",
+      icon: "🛍️",
+      gradient: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+      border: "#34d399",
+      desc: "Match, organize, and clear colorful items across packed shelves! Smooth controls, relaxing gameplay, and addictive levels built to test your speed and focus.",
+      url: "https://drive.google.com/file/d/1nM02IkAQLLxzpiWlxg-qqOFhQrFsbIrq/view?usp=sharing"
+    },
+    {
+      name: "GapShot",
+      tag: "🏹 PRECISION ARCHERY",
+      icon: "🎯",
+      gradient: "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)",
+      border: "#f87171",
+      desc: "Time your shot, fire through rotating wooden rings, and hit the glowing target without colliding with stuck arrows! Simple to play, thrilling to master.",
+      url: "https://drive.google.com/file/d/1WIEQK3BtNQLUCQESC6xGO7wMSLDy3vzf/view?usp=sharing"
+    },
+    {
+      name: "MOVIE ONE APP",
+      tag: "📺 LIVE TV & 3D MAPS",
+      icon: "🌍",
+      gradient: "linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)",
+      border: "#38bdf8",
+      desc: "Watch 6,489+ live TV channels worldwide, global Radio, movies, and explore the Earth on interactive 3D & Satellite maps with live satellites, aircraft & drone tracking!",
+      url: "https://drive.google.com/file/d/1xb7cPkyD5LM76vZ_bIiR8kssZOECgw50/view?usp=sharing"
+    },
+    {
+      name: "Mega Mart Sort",
+      tag: "🏪 MART SORTING FUN",
+      icon: "🍿",
+      gradient: "linear-gradient(135deg, #ec4899 0%, #db2777 100%)",
+      border: "#f472b6",
+      desc: "Sort snacks, drinks, and everyday goods into matching sets before the clock runs out! Fast, vibrant, and packed with fun levels to beat.",
+      url: "https://drive.google.com/file/d/1kGV2DVJi9TqSXQ6TaficLgYUXZGTUh1i/view?usp=sharing"
+    },
+    {
+      name: "Film Box TV",
+      tag: "📺 LIVE TV & FOOTBALL",
+      icon: "⚽",
+      gradient: "linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)",
+      border: "#c084fc",
+      desc: "Watch thousands of live international TV channels, catch every major live football match & tournament in real time, and tune in to tens of thousands of live radio stations!",
+      url: "https://drive.google.com/file/d/15YuI39ccXY4lznuBBGoi5NS_hPfBcvPQ/view?usp=sharing"
+    },
+    {
+      name: "Film Box",
+      tag: "🎬 OFFICIAL CINEMA APP",
+      icon: "🍿",
+      gradient: "linear-gradient(135deg, #ff4d8d 0%, #d946ef 100%)",
+      border: "#ff4d8d",
+      desc: "Watch movies and series on the go with the official FILM BOX Android app—smooth 1080p HD streaming, quick browsing, and instant entertainment anytime.",
+      url: "https://drive.google.com/file/d/1eNO6ClWqPI0ePXBOdURvJ8j4WHaPb9TN/view?usp=sharing"
+    }
+  ];
+
+  m.innerHTML = `<div style="padding:20px 16px 40px;max-width:1100px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:24px">
+      <span style="display:inline-block;padding:5px 16px;background:rgba(168,85,247,0.2);border:1px solid #a855f7;color:#c084fc;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:1px;margin-bottom:10px">🎮 OFFICIAL FEATURED GAMES & APPS</span>
+      <h1 style="margin:0 0 8px;background:linear-gradient(90deg,#ffc23c,#ff4d8d,#38bdf8);-webkit-background-clip:text;color:transparent;font-size:26px;font-weight:900">Explore & Download More Apps</h1>
+      <p style="color:#cbd5e1;font-size:14px;margin:0">Free Android APK downloads for our official live TV, puzzle games, and cinema platforms.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px">
+      ${appsList.map(a => `
+        <div class="card" onclick="triggerAppDownload('${a.url}', '${esc(a.name)}')" style="position:relative;padding:22px;background:radial-gradient(circle at top,#1e1b4b 0%,#0f172a 100%);border:2px solid ${a.border};border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,0.6);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform 0.2s ease">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <span style="font-size:36px">${a.icon}</span>
+              <span style="font-size:10px;font-weight:900;padding:4px 10px;background:rgba(255,255,255,0.1);border:1px solid ${a.border};color:${a.border};border-radius:12px;letter-spacing:0.5px">${a.tag}</span>
+            </div>
+            <h3 style="margin:0 0 8px;color:#fff;font-size:19px;font-weight:900">${esc(a.name)}</h3>
+            <p style="margin:0 0 18px;color:#cbd5e1;font-size:13px;line-height:1.45">${esc(a.desc)}</p>
+          </div>
+          <button class="vip" style="width:100%;padding:12px;font-size:14px;font-weight:900;background:${a.gradient};color:#fff;border:none;border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,0.4)">📥 DOWNLOAD APK</button>
+        </div>
+      `).join("")}
+    </div>
+  </div>`;
+}
+
 function render() {
   if (timer) clearInterval(timer);
   S.view = S.view || "home";
-  const map = { home, movie: browse, tv: browse, download: downloadView, social: socialCommunityView, news: newsView, library: libraryView, domain: libraryView };
+  const map = { home, movie: browse, tv: browse, apps: moreAppsView, download: downloadView, social: socialCommunityView, news: newsView, library: libraryView, domain: libraryView };
   if (map[S.view]) map[S.view]();
   else home();
 }

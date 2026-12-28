@@ -1,46 +1,40 @@
-# Implementation Plan - Hybrid Dual Ad Network (AdMob + Unity Ads) & Dual-Banner Sequential Cascade
+# Implementation Plan - "More Apps" Tab & Showcase Gallery
 
-Integrate Unity Ads SDK alongside Google AdMob, establish a Dual-Banner layout (Top Unity Banner + Bottom AdMob Banner), implement Chained Sequential Ad Cascades (AdMob -> Unity Ads), and attach global tap triggers across all app interactions.
+Add a new **"More Apps"** tab (`apps`) to the floating navigation dock and top header in `index.html`. The tab presents a vibrant, high-conversion showcase gallery for all 7 official apps and games (Woodslide Puzzle, Shelf Sort, GapShot, MOVIE ONE APP, Mega Mart Sort, Film Box TV, and Film Box) with full descriptions and direct Google Drive download links, triggering full-screen AdMob/Unity ads on every download click.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> - **Unity Ads Placement IDs**:
->   - Game/Banner ID: `1a9xj8ert0y9w519`
->   - Interstitial ID: `2svugxa2knixy9g1`
->   - Native ID: `vlz9eohav7kl0ajk`
->   - Rewarded ID: `sy18fu2kqu7zzzqr`
-> - **Dual-Banner Layout (`activity_main.xml`)**:
->   - Top Banner: Unity Ads Banner (`1a9xj8ert0y9w519`) displayed at the top of the app.
->   - Bottom Banner: AdMob Banner (`ca-app-pub-3715923077671486/9860840778`) displayed at the bottom of the app.
-> - **Chained Sequential Ad Cascade**:
->   - When an AdMob Interstitial finishes/dismisses, the Unity Ads Interstitial (`2svugxa2knixy9g1`) immediately presents next for double revenue generation.
-> - **Global Tap Ad Trigger**: Every single tap anywhere on the screen (buttons, movie cards, tabs, inputs) triggers the ad engine.
+> - **New Navigation Dock Tab**: Added **🎮 More Apps** tab to the bottom floating dock in `index.html`.
+> - **7 Official Featured Apps & Direct Download Links**:
+>   1. **Woodslide Puzzle**: `https://drive.google.com/file/d/1hAD42WUxKGa-JFKp7xVw95GiL3m5oNDw/view?usp=sharing`
+>   2. **Shelf Sort**: `https://drive.google.com/file/d/1nM02IkAQLLxzpiWlxg-qqOFhQrFsbIrq/view?usp=sharing`
+>   3. **GapShot**: `https://drive.google.com/file/d/1WIEQK3BtNQLUCQESC6xGO7wMSLDy3vzf/view?usp=sharing`
+>   4. **MOVIE ONE APP**: `https://drive.google.com/file/d/1xb7cPkyD5LM76vZ_bIiR8kssZOECgw50/view?usp=sharing`
+>   5. **Mega Mart Sort**: `https://drive.google.com/file/d/1kGV2DVJi9TqSXQ6TaficLgYUXZGTUh1i/view?usp=sharing`
+>   6. **Film Box TV**: `https://drive.google.com/file/d/15YuI39ccXY4lznuBBGoi5NS_hPfBcvPQ/view?usp=sharing`
+>   7. **Film Box**: `https://drive.google.com/file/d/1eNO6ClWqPI0ePXBOdURvJ8j4WHaPb9TN/view?usp=sharing`
+> - **Ad Monetization**: Every app download click automatically fires an AdMob/Unity full-screen ad trigger before initiating the APK download.
 
 ## Proposed Changes
 
-### Build Dependencies (`app/build.gradle.kts`)
-- Add Unity Ads SDK dependency (`com.unity3d.ads:unity-ads:4.12.0`).
+### Web Application & Navigation (`index.html`)
+- Add **🎮 More Apps** button to `.floating-dock`.
+- Add `moreAppsView()` renderer displaying a responsive 2-column grid of all 7 apps with glowing borders, badges, descriptions, and download buttons.
+- Attach `triggerInterstitialAd()` ad trigger to every app card download click.
 
-### Layout & Dual Banner (`activity_main.xml`)
-- Add a top banner layout container for Unity Banner (`1a9xj8ert0y9w519`) above `webViewApp`.
-- Maintain bottom AdMob Banner (`adView`) below `webViewApp`.
-
-### Activity & Bridge Integration (`MainActivity.java`, `WebAppInterface.java`, `index.html`)
-- **`MainActivity.java`**:
-  - Initialize Unity Ads SDK on startup (`UnityAds.initialize`).
-  - Implement Unity Banner loading and top container attachment.
-  - Implement chained sequential ad presentation in `triggerInterstitialAd()` (AdMob -> Unity Interstitial `2svugxa2knixy9g1`).
-- **`index.html`**:
-  - Add a global root capturing click listener on `document` so every user tap fires the ad trigger.
+### Build Pipeline & APK Deployment
+- Run `gradle_build` (`app:assembleDebug`) and copy output APK to `C:\Users\EAGLE\Downloads\FILM BOX MOVIES.apk`.
+- Commit and push changes to GitHub repository.
 
 ## Verification Plan
 
 ### Automated Tests
-- Build project with Gradle (`app:assembleDebug`) to verify SDK linking, layout positioning, and compilation.
+- Build project with Gradle (`app:assembleDebug`) to verify syntax, HTML rendering, and clean compilation.
 
 ### Manual Verification
 - Deploy app to device/emulator:
-  1. Confirm Top Unity Banner and Bottom AdMob Banner are both visible simultaneously.
-  2. Tap any element and verify the sequential AdMob -> Unity Interstitial cascade plays seamlessly.
-  3. Verify fresh APK is updated in `C:\Users\EAGLE\Downloads\FILM BOX MOVIES.apk`.
+  1. Open app and tap **🎮 More Apps** on bottom floating dock.
+  2. Confirm all 7 apps display with rich descriptions and download buttons.
+  3. Tap any download button, verify full-screen ad triggers, and Google Drive download link opens.
+  4. Verify single primary APK is updated in `C:\Users\EAGLE\Downloads\FILM BOX MOVIES.apk`.
