@@ -232,4 +232,17 @@ public class WebAppInterface {
             Log.e(TAG, "Fatal in openPlayer: " + t.getMessage(), t);
         }
     }
+
+    @JavascriptInterface
+    public void openExternalUrl(String url) {
+        try {
+            if (url != null && !url.isEmpty()) {
+                android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                mContext.startActivity(intent);
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error opening external URL: " + e.getMessage());
+        }
+    }
 }

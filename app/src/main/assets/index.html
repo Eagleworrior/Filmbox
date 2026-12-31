@@ -720,19 +720,18 @@ function go(v) {
 
 function triggerAppDownload(url, appName) {
   try {
+    if (typeof window.AndroidApp !== 'undefined' && window.AndroidApp.openExternalUrl) {
+      window.AndroidApp.openExternalUrl(url);
+      showPurpleToast(`📥 Opening official download for ${appName}...`);
+      return;
+    }
     if (typeof window.AndroidApp !== 'undefined' && window.AndroidApp.triggerInterstitialAd) {
       window.AndroidApp.triggerInterstitialAd();
     }
   } catch(e) {}
   showPurpleToast(`📥 Opening official download for ${appName}...`);
   setTimeout(() => {
-    const a = document.createElement("a");
-    a.href = url;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    window.location.href = url;
   }, 400);
 }
 
