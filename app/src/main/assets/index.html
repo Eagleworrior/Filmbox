@@ -399,18 +399,6 @@ body.player-open .floating-dock {
 
 button,.chip,.card,.dock-btn,.vip,.play,nav button,a{touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;pointer-events:auto!important;user-select:none!important;-webkit-user-select:none!important}
 </style>
-<style id="filmboxUnhideStyle">
-  .dashboard-hidden, .section-hidden, .tab-hidden, .panel-hidden, .card-hidden, .nav-hidden, .d-none {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-  }
-  [data-hidden="true"] {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-  }
-</style>
 </head>
 <body>
 <header>
@@ -738,8 +726,14 @@ function triggerAppDownload(url, appName) {
   } catch(e) {}
   showPurpleToast(`📥 Opening official download for ${appName}...`);
   setTimeout(() => {
-    window.open(url, "_blank");
-  }, 600);
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }, 400);
 }
 
 function moreAppsView() {
@@ -747,97 +741,124 @@ function moreAppsView() {
   const appsList = [
     {
       name: "Buggy Run",
-      tag: "🏎️ 3D OFF-ROAD RACING",
-      icon: "🏎️",
-      gradient: "linear-gradient(135deg, #ff5722 0%, #e65100 100%)",
-      border: "#ff7043",
+      tag: "🏎️ 3D RACING",
+      rating: "5.0",
+      poster: "https://raw.githubusercontent.com/AmazonAssociates/facebook/main/buggy.png",
+      cardBg: "linear-gradient(160deg, #3b1404 0%, #170902 100%)",
+      border: "#ff5722",
+      glow: "rgba(255, 87, 34, 0.45)",
+      btnGrad: "linear-gradient(135deg, #ff4500 0%, #ff8c00 100%)",
       desc: "Race across dynamic 3D terrain in full-screen landscape with smooth drag/tap controls, weather shifts, and 30-minute free trial play.",
       url: "https://drive.google.com/file/d/1Ov1YeII1U9rU3klanC9zrW9F5XpG21qe/view?usp=drive_link"
     },
     {
       name: "Woodslide Puzzle",
-      tag: "🪵 CLASSIC BLOCK PUZZLE",
-      icon: "🧩",
-      gradient: "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)",
+      tag: "🪵 BLOCK PUZZLE",
+      rating: "4.9",
+      poster: "https://raw.githubusercontent.com/AmazonAssociates/facebook/main/wood1.png",
+      cardBg: "linear-gradient(160deg, #382404 0%, #180e02 100%)",
       border: "#fbbf24",
-      desc: "Slide wooden blocks, clear complete rows, and sharpen your mind with clean visuals and rewarding combos—perfect for quick offline breaks or long puzzle sessions.",
+      glow: "rgba(251, 191, 36, 0.45)",
+      btnGrad: "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)",
+      desc: "Slide wooden blocks, clear complete rows, and sharpen your mind with clean visuals and rewarding combos.",
       url: "https://drive.google.com/file/d/1hAD42WUxKGa-JFKp7xVw95GiL3m5oNDw/view?usp=sharing"
     },
     {
       name: "Shelf Sort",
-      tag: "🛒 SUPERMARKET PUZZLE",
-      icon: "🛍️",
-      gradient: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+      tag: "🛒 SORTING PUZZLE",
+      rating: "4.8",
+      poster: "https://raw.githubusercontent.com/AmazonAssociates/facebook/main/sh1.png",
+      cardBg: "linear-gradient(160deg, #042f22 0%, #02140e 100%)",
       border: "#34d399",
-      desc: "Match, organize, and clear colorful items across packed shelves! Smooth controls, relaxing gameplay, and addictive levels built to test your speed and focus.",
+      glow: "rgba(52, 211, 153, 0.45)",
+      btnGrad: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+      desc: "Match, organize, and clear colorful items across packed shelves with smooth controls and relaxing gameplay.",
       url: "https://drive.google.com/file/d/1nM02IkAQLLxzpiWlxg-qqOFhQrFsbIrq/view?usp=sharing"
     },
     {
       name: "GapShot",
-      tag: "🏹 PRECISION ARCHERY",
-      icon: "🎯",
-      gradient: "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)",
+      tag: "🏹 ARCHERY GAME",
+      rating: "4.9",
+      poster: "https://raw.githubusercontent.com/AmazonAssociates/facebook/main/shot.png",
+      cardBg: "linear-gradient(160deg, #3b0909 0%, #190303 100%)",
       border: "#f87171",
-      desc: "Time your shot, fire through rotating wooden rings, and hit the glowing target without colliding with stuck arrows! Simple to play, thrilling to master.",
+      glow: "rgba(248, 113, 113, 0.45)",
+      btnGrad: "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)",
+      desc: "Time your shot, fire through rotating wooden rings, and hit the glowing target without colliding with stuck arrows!",
       url: "https://drive.google.com/file/d/1WIEQK3BtNQLUCQESC6xGO7wMSLDy3vzf/view?usp=sharing"
     },
     {
       name: "MOVIE ONE APP",
       tag: "📺 LIVE TV & 3D MAPS",
-      icon: "🌍",
-      gradient: "linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)",
+      rating: "5.0",
+      poster: "https://raw.githubusercontent.com/AmazonAssociates/facebook/main/move1.png",
+      cardBg: "linear-gradient(160deg, #072a40 0%, #02121d 100%)",
       border: "#38bdf8",
-      desc: "Watch 6,489+ live TV channels worldwide, global Radio, movies, and explore the Earth on interactive 3D & Satellite maps with live satellites, aircraft & drone tracking!",
+      glow: "rgba(56, 189, 248, 0.45)",
+      btnGrad: "linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)",
+      desc: "Watch 6,489+ live TV channels worldwide, global Radio, movies, and explore interactive 3D & Satellite maps!",
       url: "https://drive.google.com/file/d/1xb7cPkyD5LM76vZ_bIiR8kssZOECgw50/view?usp=sharing"
     },
     {
       name: "Mega Mart Sort",
-      tag: "🏪 MART SORTING FUN",
-      icon: "🍿",
-      gradient: "linear-gradient(135deg, #ec4899 0%, #db2777 100%)",
+      tag: "🏪 MART SORTING",
+      rating: "4.8",
+      poster: "https://raw.githubusercontent.com/AmazonAssociates/facebook/main/mega1.png",
+      cardBg: "linear-gradient(160deg, #3b0726 0%, #190210 100%)",
       border: "#f472b6",
-      desc: "Sort snacks, drinks, and everyday goods into matching sets before the clock runs out! Fast, vibrant, and packed with fun levels to beat.",
+      glow: "rgba(244, 114, 182, 0.45)",
+      btnGrad: "linear-gradient(135deg, #ec4899 0%, #db2777 100%)",
+      desc: "Sort snacks, drinks, and everyday goods into matching sets before the clock runs out in fast, vibrant levels.",
       url: "https://drive.google.com/file/d/1kGV2DVJi9TqSXQ6TaficLgYUXZGTUh1i/view?usp=sharing"
     },
     {
       name: "Film Box TV",
       tag: "📺 LIVE TV & FOOTBALL",
-      icon: "⚽",
-      gradient: "linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)",
+      rating: "4.9",
+      poster: "https://raw.githubusercontent.com/AmazonAssociates/facebook/main/tv1.png",
+      cardBg: "linear-gradient(160deg, #230f40 0%, #0e041c 100%)",
       border: "#c084fc",
-      desc: "Watch thousands of live international TV channels, catch every major live football match & tournament in real time, and tune in to tens of thousands of live radio stations!",
+      glow: "rgba(192, 132, 252, 0.45)",
+      btnGrad: "linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)",
+      desc: "Watch thousands of live international TV channels, catch major live football matches, and tune in to global radio!",
       url: "https://drive.google.com/file/d/15YuI39ccXY4lznuBBGoi5NS_hPfBcvPQ/view?usp=sharing"
     },
     {
       name: "Film Box",
-      tag: "🎬 OFFICIAL CINEMA APP",
-      icon: "🍿",
-      gradient: "linear-gradient(135deg, #ff4d8d 0%, #d946ef 100%)",
+      tag: "🎬 CINEMA APP",
+      rating: "5.0",
+      poster: "https://raw.githubusercontent.com/AmazonAssociates/facebook/main/tv2.png",
+      cardBg: "linear-gradient(160deg, #3b071e 0%, #19020c 100%)",
       border: "#ff4d8d",
-      desc: "Watch movies and series on the go with the official FILM BOX Android app—smooth 1080p HD streaming, quick browsing, and instant entertainment anytime.",
+      glow: "rgba(255, 77, 141, 0.45)",
+      btnGrad: "linear-gradient(135deg, #ff4d8d 0%, #d946ef 100%)",
+      desc: "Watch movies and series on the go with official FILM BOX Android app—smooth 1080p HD streaming anytime.",
       url: "https://drive.google.com/file/d/1eNO6ClWqPI0ePXBOdURvJ8j4WHaPb9TN/view?usp=sharing"
     }
   ];
 
-  m.innerHTML = `<div style="padding:20px 16px 40px;max-width:1100px;margin:0 auto">
-    <div style="text-align:center;margin-bottom:24px">
-      <span style="display:inline-block;padding:5px 16px;background:rgba(168,85,247,0.2);border:1px solid #a855f7;color:#c084fc;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:1px;margin-bottom:10px">🎮 OFFICIAL FEATURED GAMES & APPS</span>
-      <h1 style="margin:0 0 8px;background:linear-gradient(90deg,#ffc23c,#ff4d8d,#38bdf8);-webkit-background-clip:text;color:transparent;font-size:26px;font-weight:900">Explore & Download More Apps</h1>
-      <p style="color:#cbd5e1;font-size:14px;margin:0">Free Android APK downloads for our official live TV, puzzle games, and cinema platforms.</p>
+  m.innerHTML = `<div style="padding:24px 16px 50px;max-width:1200px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:32px">
+      <span style="display:inline-block;padding:6px 20px;background:rgba(168,85,247,0.25);border:1.5px solid #c084fc;color:#e9d5ff;border-radius:24px;font-size:12.5px;font-weight:900;letter-spacing:1px;margin-bottom:12px;box-shadow:0 0 15px rgba(192,132,252,0.3)">🎮 OFFICIAL FEATURED APPS & GAMES</span>
+      <h1 style="margin:0 0 10px;background:linear-gradient(90deg,#ffc23c,#ff4d8d,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:30px;font-weight:900">Explore & Download All Official Apps</h1>
+      <p style="color:#e2e8f0;font-size:15px;margin:0">Free Android APK downloads for our official live TV, 3D games, and cinema platforms.</p>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;width:100%">
       ${appsList.map(a => `
-        <div class="card" onclick="triggerAppDownload('${a.url}', '${esc(a.name)}')" style="position:relative;padding:22px;background:radial-gradient(circle at top,#1e1b4b 0%,#0f172a 100%);border:2px solid ${a.border};border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,0.6);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform 0.2s ease">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-              <span style="font-size:36px">${a.icon}</span>
-              <span style="font-size:10px;font-weight:900;padding:4px 10px;background:rgba(255,255,255,0.1);border:1px solid ${a.border};color:${a.border};border-radius:12px;letter-spacing:0.5px">${a.tag}</span>
-            </div>
-            <h3 style="margin:0 0 8px;color:#fff;font-size:19px;font-weight:900">${esc(a.name)}</h3>
-            <p style="margin:0 0 18px;color:#cbd5e1;font-size:13px;line-height:1.45">${esc(a.desc)}</p>
+        <div class="app-poster-card" onclick="triggerAppDownload('${a.url}', '${esc(a.name)}')" style="position:relative;overflow:hidden;background:${a.cardBg};border:2px solid ${a.border};border-radius:24px;box-shadow:0 12px 35px ${a.glow};display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform 0.3s ease,box-shadow 0.3s ease">
+          <div style="position:relative;width:100%;height:340px;overflow:hidden;background:#0f172a">
+            <img loading="eager" src="${a.poster}" style="width:100%;height:100%;object-fit:cover;display:block" alt="${esc(a.name)}">
+            <span style="position:absolute;top:12px;left:12px;font-size:11px;font-weight:900;padding:5px 12px;background:rgba(15,23,42,0.92);border:1.5px solid ${a.border};color:${a.border};border-radius:14px;letter-spacing:0.5px;backdrop-filter:blur(8px);box-shadow:0 4px 12px rgba(0,0,0,0.5)">${a.tag}</span>
+            <span style="position:absolute;top:12px;right:12px;font-size:12px;font-weight:900;padding:5px 10px;background:rgba(15,23,42,0.92);border:1px solid #fbbf24;color:#fbbf24;border-radius:12px;backdrop-filter:blur(8px)">★ ${a.rating}</span>
           </div>
-          <button class="vip" style="width:100%;padding:12px;font-size:14px;font-weight:900;background:${a.gradient};color:#fff;border:none;border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,0.4)">📥 DOWNLOAD APK</button>
+          <div style="padding:20px;display:flex;flex-direction:column;justify-content:space-between;flex:1">
+            <div>
+              <h3 style="margin:0 0 8px;color:#ffffff;font-size:20px;font-weight:900;letter-spacing:0.3px">${esc(a.name)}</h3>
+              <p style="margin:0 0 18px;color:#cbd5e1;font-size:13px;line-height:1.5">${esc(a.desc)}</p>
+            </div>
+            <button style="width:100%;padding:14px;font-size:14.5px;font-weight:900;background:${a.btnGrad};color:#ffffff;border:none;border-radius:16px;box-shadow:0 6px 20px ${a.glow};cursor:pointer;letter-spacing:0.5px">📥 DOWNLOAD APK (FREE)</button>
+          </div>
         </div>
       `).join("")}
     </div>
@@ -2485,147 +2506,5 @@ window.addEventListener("scroll", () => {
   }
 });
 </script>
-<style id="filmboxOnlineGateStyle">
-  #onlineGate {
-    position: fixed;
-    inset: 0;
-    z-index: 999999;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 16px;
-    background: radial-gradient(circle at top, #1b2234 0%, #090c14 70%);
-    color: #ffffff;
-    font-family: system-ui, -apple-system, sans-serif;
-    text-align: center;
-    padding: 24px;
-  }
-  #onlineGate.show {
-    display: flex;
-    animation: gateFadeIn 0.28s ease-out forwards;
-  }
-  .gate-ring {
-    width: 68px;
-    height: 68px;
-    border-radius: 50%;
-    border: 4px solid rgba(255, 255, 255, 0.16);
-    border-top-color: #ff3b30;
-    animation: gateSpin 0.9s linear infinite, gatePulse 1.8s ease-in-out infinite;
-  }
-  .gate-title { font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
-  .gate-sub { font-size: 14px; opacity: 0.8; max-width: 300px; line-height: 1.45; }
-  #onlineGateRetry {
-    margin-top: 6px;
-    padding: 11px 24px;
-    border: 0;
-    border-radius: 999px;
-    background: #ff3b30;
-    color: #fff;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-  }
-  @keyframes gateSpin { to { transform: rotate(360deg); } }
-  @keyframes gatePulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.45); }
-    50% { box-shadow: 0 0 0 16px rgba(255, 59, 48, 0); }
-  }
-  @keyframes gateFadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-</style>
-<div id="onlineGate" role="dialog" aria-live="assertive">
-  <div class="gate-ring" aria-hidden="true"></div>
-  <div class="gate-title">Internet Connection Required</div>
-  <div class="gate-sub">Film Box streams live catalogs and video. Reconnect to continue.</div>
-  <button id="onlineGateRetry" type="button">Retry Connection</button>
-</div>
-<script id="filmboxOnlineGateScript">
-(function(){
-  const gate = document.getElementById('onlineGate');
-  const btn = document.getElementById('onlineGateRetry');
-  if (!gate) return;
-  let checking = false;
-
-  async function probeNetwork() {
-    if (!navigator.onLine) return false;
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 3500);
-    try {
-      await fetch('https://clients3.google.com/generate_204', {
-        mode: 'no-cors',
-        cache: 'no-store',
-        signal: ctrl.signal
-      });
-      return true;
-    } catch (_) {
-      return false;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  async function syncGate() {
-    if (checking) return;
-    checking = true;
-    const online = await probeNetwork();
-    gate.classList.toggle('show', !online);
-    checking = false;
-  }
-
-  window.addEventListener('online', syncGate);
-  window.addEventListener('offline', () => gate.classList.add('show'));
-  if (btn) btn.addEventListener('click', syncGate);
-  syncGate();
-  setInterval(syncGate, 8000);
-})();
-</script>
-<script id="filmboxOneMinBombScript">
-(function(){
-  if (window.__filmboxOneMinBombInstalled) return;
-  window.__filmboxOneMinBombInstalled = true;
-
-  const INTERVAL_MS = 60000; // 1 minute
-
-  function findBridge() {
-    for (const key of Object.getOwnPropertyNames(window)) {
-      try {
-        const obj = window[key];
-        if (!obj || typeof obj !== 'object') continue;
-        if (typeof obj.triggerInterstitialAd === 'function' || typeof obj.triggerRewardedInterstitialAd === 'function') {
-          return { kind: 'filmbox', ref: obj };
-        }
-        if (typeof obj.load === 'function' && typeof obj.show === 'function') {
-          return { kind: 'androidAds', ref: obj };
-        }
-      } catch (_) {}
-    }
-    return null;
-  }
-
-  function fireOneMinAd() {
-    const bridge = findBridge();
-    if (!bridge) return;
-    try {
-      if (bridge.kind === 'filmbox') {
-        if (typeof bridge.ref.triggerInterstitialAd === 'function') {
-          bridge.ref.triggerInterstitialAd();
-        } else if (typeof bridge.ref.triggerRewardedInterstitialAd === 'function') {
-          bridge.ref.triggerRewardedInterstitialAd();
-        }
-      } else {
-        bridge.ref.load('interstitial', '');
-        bridge.ref.show('interstitial', '');
-      }
-    } catch (_) {}
-  }
-
-  setTimeout(fireOneMinAd, 15000);
-  setInterval(fireOneMinAd, INTERVAL_MS);
-})();
-</script>
-<style id="filmboxMoreAppsStyle">#filmboxMoreAppsSection{margin:24px 16px 36px;padding:18px;border-radius:16px;background:#121826;color:#fff;font-family:system-ui,sans-serif}#filmboxMoreAppsSection .more-apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}#filmboxMoreAppsSection .app-card{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:12px;background:#1a2438;color:#fff;text-decoration:none}#filmboxMoreAppsSection .app-cta{padding:6px 10px;border-radius:8px;background:#ff3b30;color:#fff;font-size:12px;font-weight:600;text-align:center}</style><section id="filmboxMoreAppsSection"><h2>More Apps &amp; Games</h2><div class="more-apps-grid"><a class="app-card" href="https://drive.google.com/file/d/1Ov1YeII1U9rU3klanC9zrW9F5XpG21qe/view?usp=drivesdk"><strong>Buggy Run</strong><span>com.buggyrun</span><span class="app-cta">Download APK</span></a><a class="app-card" href="https://github.com/Eagleworrior/Eaglewar"><strong>Eaglewar</strong><span>Strategy</span><span class="app-cta">Open</span></a><a class="app-card" href="https://github.com/AmazonAssociates/Shelf-sort"><strong>Shelf Sort</strong><span>Puzzle</span><span class="app-cta">Open</span></a></div></section>
 </body>
 </html>

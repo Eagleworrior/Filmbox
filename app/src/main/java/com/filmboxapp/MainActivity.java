@@ -27,6 +27,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
+import android.view.LayoutInflater;
+import android.widget.Button;
+import android.widget.TextView;
+import com.google.android.gms.ads.AdLoader;
+import com.google.android.gms.ads.nativead.NativeAd;
+import com.google.android.gms.ads.nativead.NativeAdView;
+import com.google.android.gms.ads.nativead.MediaView;
 import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
@@ -92,6 +99,60 @@ public class MainActivity extends AppCompatActivity {
         container.addView(topAdMobBanner);
 
         topAdMobBanner.loadAd(new AdRequest.Builder().build());
+    }
+
+    private NativeAd currentNativeAd;
+
+    private void loadNativeAd() {
+        FrameLayout container = findViewById(R.id.nativeAdContainer);
+        if (container == null) return;
+
+        new AdLoader.Builder(this, "ca-app-pub-3715923077671486/3416127013")
+            .forNativeAd(ad -> {
+                if (isFinishing() || isDestroyed()) {
+                    ad.destroy();
+                    return;
+                }
+
+                if (currentNativeAd != null) currentNativeAd.destroy();
+                currentNativeAd = ad;
+
+                NativeAdView view = (NativeAdView) LayoutInflater.from(this)
+                    .inflate(R.layout.native_ad_layout, container, false);
+
+                TextView headline = view.findViewById(R.id.native_ad_headline);
+                TextView body = view.findViewById(R.id.native_ad_body);
+                MediaView media = view.findViewById(R.id.native_ad_media);
+                Button cta = view.findViewById(R.id.native_ad_cta);
+
+                headline.setText(ad.getHeadline());
+                view.setHeadlineView(headline);
+
+                body.setText(ad.getBody() == null ? "" : ad.getBody());
+                body.setVisibility(ad.getBody() == null ? View.GONE : View.VISIBLE);
+                view.setBodyView(body);
+
+                media.setVisibility(ad.getMediaContent() == null ? View.GONE : View.VISIBLE);
+                view.setMediaView(media);
+
+                cta.setText(ad.getCallToAction() == null ? "" : ad.getCallToAction());
+                cta.setVisibility(ad.getCallToAction() == null ? View.GONE : View.VISIBLE);
+                view.setCallToActionView(cta);
+
+                view.setNativeAd(ad);
+
+                container.removeAllViews();
+                container.addView(view);
+                container.setVisibility(View.VISIBLE);
+            })
+            .withAdListener(new com.google.android.gms.ads.AdListener() {
+                @Override
+                public void onAdFailedToLoad(@NonNull LoadAdError error) {
+                    android.util.Log.e("ADMOB", "Native Ad failed: " + error.getMessage());
+                }
+            })
+            .build()
+            .loadAd(new AdRequest.Builder().build());
     }
     public void loadBannerAd() {
         try {
@@ -283,6 +344,8 @@ public class MainActivity extends AppCompatActivity {
             "blogspot.com",
             "themoviedb.org",
             "tmdb.org",
+            "drive.google.com",
+            "docs.google.com",
             "vidsrc.cc",
             "vidsrc.to",
             "vidsrc.net",
@@ -368,6 +431,7 @@ public class MainActivity extends AppCompatActivity {
             requestDeviceAudioFocus();
 
             loadTopAdMobBanner();
+            loadNativeAd();
             loadBannerAd();
             loadInterstitial();
             loadRewardedInterstitialAd();
@@ -428,6 +492,16 @@ public class MainActivity extends AppCompatActivity {
                             android.net.Uri uri = request.getUrl();
                             String host = uri.getHost();
                             String scheme = uri.getScheme();
+
+                            if (urlLower.contains("drive.google.com") || urlLower.contains("docs.google.com")) {
+                                try {
+                                    Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                                    view.getContext().startActivity(intent);
+                                    return true;
+                                } catch (Exception e) {
+                                    return false;
+                                }
+                            }
 
                             if (urlLower.contains("whatsapp.com") || urlLower.startsWith("whatsapp://")) {
                                 try {
