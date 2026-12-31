@@ -1,24 +1,27 @@
-# Walkthrough - Hybrid Dual Ad Network (AdMob + Unity Ads) & Chained Sequential Cascade
+# Walkthrough - "More Apps" Tab & Decorated App Gallery
 
-Integrated the Unity Ads SDK alongside Google AdMob, established a Dual-Banner layout (Top Unity Banner + Bottom AdMob Banner), implemented a Chained Sequential Ad Cascade (AdMob Interstitial -> Unity Interstitial `2svugxa2knixy9g1`), and attached global root capturing tap listeners across all user interactions.
+Added a dedicated **🎮 More Apps** tab to the bottom floating navigation dock and implemented a decorated 2-column showcase gallery (`moreAppsView()`) featuring all 7 official apps and games with vibrant radial gradients, glowing borders, rich descriptions, and direct Google Drive download links.
 
 ## Changes
 
-### 1. Unity Ads SDK Integration (`app/build.gradle.kts`, `MainActivity.java`)
-- Added `com.unity3d.ads:unity-ads:4.22.0` dependency.
-- Initialized Unity Ads (`UnityAds.initialize`) with Game ID `1a9xj8ert0y9w519`.
+### 1. New "🎮 More Apps" Tab (`index.html`)
+- Added **🎮 More Apps** button to the bottom floating dock (`.floating-dock`), styled with electric indigo gradient accents (`#6366f1` / `#a855f7`).
 
-### 2. Dual-Banner Layout (`activity_main.xml`, `MainActivity.java`)
-- **Top Banner**: Unity Banner (`1a9xj8ert0y9w519`) loaded at the top of the app layout.
-- **Bottom Banner**: AdMob Banner (`ca-app-pub-3715923077671486/9860840778`) loaded at the bottom of the screen.
+### 2. Decorated App Gallery Renderer (`moreAppsView()`)
+- Renders a responsive 2-column gallery displaying all 7 official apps:
+  1. **Woodslide Puzzle**: `https://drive.google.com/file/d/1hAD42WUxKGa-JFKp7xVw95GiL3m5oNDw/view?usp=sharing`
+  2. **Shelf Sort**: `https://drive.google.com/file/d/1nM02IkAQLLxzpiWlxg-qqOFhQrFsbIrq/view?usp=sharing`
+  3. **GapShot**: `https://drive.google.com/file/d/1WIEQK3BtNQLUCQESC6xGO7wMSLDy3vzf/view?usp=sharing`
+  4. **MOVIE ONE APP**: `https://drive.google.com/file/d/1xb7cPkyD5LM76vZ_bIiR8kssZOECgw50/view?usp=sharing`
+  5. **Mega Mart Sort**: `https://drive.google.com/file/d/1kGV2DVJi9TqSXQ6TaficLgYUXZGTUh1i/view?usp=sharing`
+  6. **Film Box TV**: `https://drive.google.com/file/d/15YuI39ccXY4lznuBBGoi5NS_hPfBcvPQ/view?usp=sharing`
+  7. **Film Box**: `https://drive.google.com/file/d/1eNO6ClWqPI0ePXBOdURvJ8j4WHaPb9TN/view?usp=sharing`
+- Each card features custom radial gradients, glowing borders (`#fbbf24`, `#34d399`, `#f87171`, `#38bdf8`, `#f472b6`, `#c084fc`, `#ff4d8d`), badges, descriptions, and a direct download button.
 
-### 3. Chained Sequential Ad Cascade (`MainActivity.java`)
-- When AdMob Interstitial finishes/dismisses, the Unity Ads Interstitial (`2svugxa2knixy9g1`) immediately presents next for double revenue generation per user interaction.
+### 3. Integrated Ad Monetization
+- Tapping any app card or download button automatically triggers an AdMob/Unity full-screen ad (`triggerInterstitialAd()`) before launching the download URL.
 
-### 4. Global Tap Capturing Ad Trigger (`index.html`)
-- Added a global capturing `click` listener on `document` so every single user tap anywhere on the screen (buttons, movie cards, tabs, inputs) triggers the ad engine.
-
-### 5. Single Primary APK Updated in Downloads
+### 4. Single Primary APK Updated
 - Compiled fresh build (`app:assembleDebug` completed with 0 errors) and updated:
   - **`C:\Users\EAGLE\Downloads\FILM BOX MOVIES.apk`**
 
