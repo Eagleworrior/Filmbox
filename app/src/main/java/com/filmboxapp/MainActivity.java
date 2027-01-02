@@ -80,7 +80,7 @@ public class MainActivity extends AppCompatActivity {
 
         topAdMobBanner = new AdView(this);
         topAdMobBanner.setAdSize(com.google.android.gms.ads.AdSize.BANNER);
-        topAdMobBanner.setAdUnitId("ca-app-pub-3715923077671486/9860840778");
+        topAdMobBanner.setAdUnitId("ca-app-pub-3715923077671486/1460222522");
 
         topAdMobBanner.setAdListener(new com.google.android.gms.ads.AdListener() {
             @Override

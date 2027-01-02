@@ -33,12 +33,17 @@
 
     </FrameLayout>
 
+    <FrameLayout
+        android:id="@+id/nativeAdContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
     <com.google.android.gms.ads.AdView
         android:id="@+id/adView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         ads:adSize="BANNER"
-        ads:adUnitId="ca-app-pub-3715923077671486/9860840778" />
+        ads:adUnitId="ca-app-pub-3715923077671486/1460222522" />
 
 </LinearLayout>
